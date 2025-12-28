@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Store</title>
+        <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+    <div class="logo">MyStore</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">Cart</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Welcome to MyStore</h1>
+    <p>Best Products at Best Prices</p>
+        <button onclick="window.location.href='shop.html'">Shop Now</button>
+
+</section>
+
+<!-- Products -->
+<section class="products">
+    <h2>Featured Products</h2>
+
+    <div class="product-container">
+        <div class="product">
+            <img src="https://via.placeholder.com/200" alt="Product">
+            <h3>Product One</h3>
+            <p>₹999</p>
+            <button onclick="window.location.href='addtocart.html?name=ProductOne&price=999'">
+              Add to Cart
+            </button>
+
+        </div>
+
+        <div class="product">
+            <img src="https://via.placeholder.com/200" alt="Product">
+            <h3>Product Two</h3>
+            <p>₹1499</p>
+            <button onclick="window.location.href='addtocart.html?name=ProductOne&price=999'">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="product">
+            <img src="https://via.placeholder.com/200" alt="Product">
+            <h3>Product Three</h3>
+            <p>₹1999</p>
+            <button onclick="window.location.href='addtocart.html?name=ProductOne&price=999'">
+              Add to Cart
+            </button>
+
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2025 MyStore | All Rights Reserved</p>
+</footer>
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+    cart.push({ name, price });
+    total += price;
+    updateCart();
+}
+
+function updateCart() {
+    const cartItems = document.getElementById("cart-items");
+    const totalEl = document.getElementById("total");
+
+    cartItems.innerHTML = "";
+
+    cart.forEach(item => {
+        const li = document.createElement("li");
+        li.innerHTML = `${item.name} <span>₹${item.price}</span>`;
+        cartItems.appendChild(li);
+    });
+
+    totalEl.innerText = total;
+}
+
+function checkout() {
+    alert("Order placed successfully!");
+    cart = [];
+    total = 0;
+    updateCart();
+}
+</script>
+<script src="script.js"></script>
+<script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script type="text/javascript">
+    emailjs.init("yb5jmE_M0illkwW0A"); // Replace with your User ID
+</script>
+
+</body>
+</html>
+

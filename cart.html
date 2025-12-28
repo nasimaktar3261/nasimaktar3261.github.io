@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>My Store</h1>
+    <a href="index.html">← Back to Shop</a>
+</header>
+
+<section class="cart" id="cart">
+
+    <div class="cart-header">
+        <h2>Your Shopping Cart</h2>
+        <p>Review your items before checkout</p>
+    </div>
+
+    <div class="cart-body">
+        <table class="cart-table" width="100%">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="cart-items">
+                <!-- Items will come from JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="cart-summary">
+        <p>Subtotal: ₹<span id="subtotal">0</span></p>
+        <p>Shipping: ₹<span id="shipping">0</span></p>
+        <p><strong>Grand Total: ₹<span id="total">0</span></strong></p>
+    </div>
+
+    <div class="cart-actions">
+        <a href="index.html">Continue Shopping</a>
+        <button class="checkout-btn">Checkout</button>
+    </div>
+
+</section>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+</head>
+<body>
+
+<h2>Your Cart</h2>
+<ul id="cart-items"></ul>
+
+<script>
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const list = document.getElementById("cart-items");
+
+    cart.forEach(item => {
+        const li = document.createElement("li");
+        li.innerText = item.name + " - ₹" + item.price;
+        list.appendChild(li);
+    });
+</script>
+
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart</title>
+    <style>
